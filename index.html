@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metode Regula Falsi</title>
+<link rel="stylesheet" href="style.css">
+<script src="grafik.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Program Metode Regula Falsi</h1>
+<p>Mencari akar persamaan nonlinear dengan metode numerik.</p>
+<section class="rumus">
+<h2>Rumus Metode Regula Falsi</h2>
+<div class="formula">c = b − <span class="pecahan"><span>f(b)(b − a)</span><span>f(b) − f(a)</span></span></div>
+</section>
+<form id="form" novalidate>
+<label for="fungsi">Persamaan f(x)</label>
+<input id="fungsi" value="x^2 + x - 12" maxlength="200" required spellcheck="false" autocomplete="off">
+<small>Gunakan x, angka, +, -, *, /, ^ dan tanda kurung. Contoh: x^2 + x - 12, x²+x−12=0 atau 2x - 5.</small>
+<div class="fields">
+<div><label for="a">Batas awal a</label><input id="a" type="number" step="any" value="2" required></div>
+<div><label for="b">Batas akhir b</label><input id="b" type="number" step="any" value="4" required></div>
+</div>
+<label for="mode">Cara menghentikan iterasi</label>
+<select id="mode">
+<option value="tetap" selected>Jumlah iterasi tetap</option>
+<option value="toleransi">Berdasarkan toleransi</option>
+</select>
+<div id="parameterTetap"><label for="jumlah">Jumlah iterasi</label><input id="jumlah" type="number" min="1" max="1000" step="1" value="3" required></div>
+<div id="parameterToleransi" hidden>
+<div class="fields">
+<div><label for="toleransi">Toleransi selisih c</label><input id="toleransi" type="text" inputmode="decimal" value="0,001" aria-describedby="bantuanToleransi"></div>
+<div><label for="maks">Maksimum iterasi</label><input id="maks" type="number" min="1" max="1000" step="1" value="100"></div>
+</div>
+<small id="bantuanToleransi">Berhenti ketika |c baru − c sebelumnya| ≤ toleransi. Contoh masukan: 0,01, 0,001, atau 0,00000001.</small>
+</div>
+<div class="actions"><button type="submit">Hitung</button><button type="reset">Reset</button></div>
+</form>
+<section id="hasil" hidden>
+<h2>Hasil iterasi</h2>
+<div id="ringkasan" aria-live="polite"></div>
+<h2>Visualisasi Regula Falsi</h2>
+<div class="grafik-grid">
+<figure class="grafik">
+<figcaption>Kurva fungsi dan pendekatan akar</figcaption>
+<div id="grafikFungsi"></div>
+</figure>
+<figure class="grafik">
+<figcaption>Perubahan nilai c tiap iterasi</figcaption>
+<div id="grafikIterasi"></div>
+</figure>
+</div>
+<h2>Tabel iterasi</h2>
+<small class="mobile-hint">Geser tabel ke samping untuk melihat semua kolom.</small>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabel iterasi Metode Regula Falsi"><table>
+<thead><tr><th scope="col">Iterasi</th><th scope="col">a</th><th scope="col">b</th><th scope="col">f(a)</th><th scope="col">f(b)</th><th scope="col">c (Pendekatan akar)</th><th scope="col">f(c)</th><th scope="col">Selisih c</th></tr></thead>
+<tbody id="tabel"></tbody>
+</table></div>
+</section>
+<p id="pesan" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
